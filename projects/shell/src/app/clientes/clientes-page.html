@@ -1,17 +1,8 @@
 <header class="portada">
-  <svg class="curva" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M-40 90 C 120 130 160 330 380 250 S 640 10 780 60 S 930 330 1240 150" />
-  </svg>
   <div class="container-xl text-center position-relative">
     <h1>Administra tus <span>clientes</span></h1>
     <p class="fs-5 mb-4">Registra sus datos y asígnalos a la empresa a la que pertenecen.</p>
-    <button
-      class="btn btn-primary px-5"
-      type="button"
-      (click)="abrir({ tipo: 'formulario', cliente: null })"
-    >
-      Agregar cliente
-    </button>
+    <button class="btn btn-primary px-5" type="button" (click)="nuevo()">Agregar cliente</button>
   </div>
 </header>
 
@@ -23,14 +14,14 @@
   </div>
 
   @if (estado() === 'cargando') {
-    <p class="tarjeta" role="status">Cargando clientes…</p>
+    <p class="tarjeta vidrio vidrio-denso" role="status">Cargando clientes…</p>
   } @else if (estado() === 'error') {
     <div class="alert alert-danger" role="alert">
       <p>No se pudieron cargar los clientes. Revisa que la API esté encendida en el puerto 3000.</p>
       <button class="btn btn-outline-primary" type="button" (click)="cargar()">Reintentar</button>
     </div>
   } @else {
-    <section class="tarjeta" aria-label="Lista de clientes">
+    <section class="tarjeta vidrio vidrio-denso" aria-label="Lista de clientes">
       <div class="buscador mb-3">
         <label class="form-label" for="busqueda">Buscar cliente</label>
         <input
@@ -59,8 +50,15 @@
             @for (cliente of filtrados(); track cliente.id) {
               <tr>
                 <td>
-                  <strong>{{ cliente.nombre }} {{ cliente.apellido }}</strong>
-                  <div class="small">{{ cliente.direccion }}</div>
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="inicial" aria-hidden="true"
+                      >{{ cliente.nombre[0] }}{{ cliente.apellido[0] }}</span
+                    >
+                    <div>
+                      <strong>{{ cliente.nombre }} {{ cliente.apellido }}</strong>
+                      <div class="small">{{ cliente.direccion }}</div>
+                    </div>
+                  </div>
                 </td>
                 <td>
                   <a [href]="'mailto:' + cliente.correo">{{ cliente.correo }}</a>
@@ -68,7 +66,9 @@
                 </td>
                 <td>
                   {{ cliente.puesto }}
-                  <div class="small">{{ cliente.rol }}</div>
+                  <div>
+                    <span class="rol">{{ cliente.rol }}</span>
+                  </div>
                 </td>
                 <td>{{ empresaDe(cliente) || 'Sin empresa' }}</td>
                 <td>
@@ -116,7 +116,7 @@
   }
 </main>
 
-<dialog #dialogo (cancel)="$event.preventDefault(); cerrar()">
+<dialog #dialogo class="vidrio vidrio-denso" (cancel)="$event.preventDefault(); cerrar()">
   @if (errorPanel()) {
     <div class="alert alert-danger" role="alert">{{ errorPanel() }}</div>
   }

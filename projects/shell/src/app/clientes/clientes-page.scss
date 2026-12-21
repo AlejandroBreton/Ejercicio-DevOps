@@ -1,42 +1,20 @@
 .portada {
-  overflow: hidden;
-  padding: 4rem 0 9rem;
-  position: relative;
+  padding: 4.5rem 0 3.5rem;
 
   h1 {
     font-size: clamp(2rem, 5vw, 2.75rem);
     letter-spacing: -0.02em;
 
     span {
-      color: var(--naranja);
+      background: linear-gradient(100deg, #e86a00, #c2410c);
+      background-clip: text;
+      color: transparent;
     }
   }
 }
 
-.curva {
-  bottom: -60px;
-  height: 220px;
-  left: 0;
-  position: absolute;
-  width: 100%;
-
-  path {
-    fill: none;
-    stroke: var(--naranja);
-    stroke-width: 60;
-  }
-}
-
-main {
-  margin-top: -4.5rem;
-  position: relative;
-}
-
 .tarjeta {
-  background: #fff;
-  border: 1px solid var(--borde);
-  border-radius: 16px;
-  box-shadow: 0 4px 16px rgb(30 41 59 / 8%);
+  border-radius: 28px;
   padding: 1.5rem;
 }
 
@@ -45,7 +23,9 @@ main {
 }
 
 table {
+  --bs-table-bg: transparent;
   --bs-table-color: var(--bs-body-color);
+  --bs-border-color: rgb(54 75 159 / 14%);
 }
 
 th,
@@ -59,15 +39,47 @@ td a {
 }
 
 dialog {
-  border: 0;
-  border-radius: 16px;
+  --vidrio-fondo: rgb(255 255 255 / 84%);
+
+  border-radius: 28px;
   color: inherit;
   max-width: 40rem;
   padding: 1.5rem;
   width: calc(100% - 2rem);
 
   &::backdrop {
-    background: rgb(30 41 59 / 55%);
+    backdrop-filter: blur(6px);
+    background: rgb(30 41 59 / 35%);
+  }
+}
+
+.inicial {
+  background: linear-gradient(145deg, #5468bd, var(--azul-oscuro));
+  border-radius: 50%;
+  box-shadow: inset 0 1px 2px rgb(255 255 255 / 55%);
+  color: #fff;
+  flex: none;
+  font-weight: 500;
+  height: 2.75rem;
+  line-height: 2.75rem;
+  text-align: center;
+  width: 2.75rem;
+}
+
+.rol {
+  background: rgb(54 75 159 / 12%);
+  border-radius: 999px;
+  color: var(--azul-oscuro);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.15rem 0.6rem;
+}
+
+tbody tr {
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: rgb(255 255 255 / 55%);
   }
 }
 
@@ -100,5 +112,11 @@ dialog {
   td {
     border: 0;
     padding: 0.3rem 0;
+  }
+}
+
+@media (min-width: 992px) {
+  td a {
+    white-space: nowrap;
   }
 }

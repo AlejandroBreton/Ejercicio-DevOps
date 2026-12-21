@@ -69,6 +69,10 @@ export class ClientesPage {
     return cliente.empresaId === null ? '' : (this.nombres().get(cliente.empresaId) ?? '');
   }
 
+  nuevo() {
+    this.abrir({ tipo: 'formulario', cliente: null });
+  }
+
   protected abrir(panel: Panel) {
     this.aviso.set('');
     this.errorPanel.set('');

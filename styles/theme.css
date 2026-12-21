@@ -57,3 +57,73 @@ h2,
 h3 {
   font-weight: 700;
 }
+
+/* Vidrio: fondo translúcido, desenfoque y brillo en los bordes. */
+.vidrio {
+  --vidrio-fondo: rgb(255 255 255 / 45%);
+  backdrop-filter: blur(14px) saturate(180%);
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 55%), transparent 40%, rgb(255 255 255 / 25%)),
+    var(--vidrio-fondo);
+  border: 1px solid rgb(255 255 255 / 70%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 95%),
+    inset 1px 0 1px rgb(255 255 255 / 60%),
+    inset 0 -1px 2px rgb(54 75 159 / 14%),
+    0 10px 32px rgb(30 41 59 / 14%);
+}
+
+/* Más opaco, para superficies con texto denso. */
+.vidrio-denso {
+  --vidrio-fondo: rgb(255 255 255 / 74%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .vidrio {
+    --vidrio-fondo: #fff;
+    backdrop-filter: none;
+  }
+}
+
+.btn {
+  --bs-btn-border-radius: 999px;
+  --bs-btn-padding-x: 1.1rem;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-sm {
+  --bs-btn-padding-x: 0.8rem;
+}
+
+.btn-primary {
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 45%),
+    0 4px 14px rgb(54 75 159 / 30%);
+}
+
+.form-control,
+.form-select {
+  --bs-border-radius: 12px;
+  background-color: rgb(255 255 255 / 75%);
+  border-color: #858d9d;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #fff;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 4px rgb(54 75 159 / 20%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
