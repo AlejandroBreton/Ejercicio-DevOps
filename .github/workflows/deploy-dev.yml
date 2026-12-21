@@ -1,0 +1,62 @@
+name: Build y deploy a dev
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NG_CLI_ANALYTICS: 'false'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      # Guarda el build para descargarlo o desplegarlo sin compilar otra vez.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sitio-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  deploy-dev:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: dev
+    concurrency: deploy-dev
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: sitio-${{ github.sha }}
+          path: dist
+      - name: Revisar que el build esté completo
+        run: |
+          for app in shell mfe-empresa; do
+            test -s "dist/$app/browser/index.html"
+            test -s "dist/$app/browser/remoteEntry.json"
+          done
+      # Despliegue simulado: aquí irá la publicación real, por ejemplo
+      # aws s3 sync dist/shell/browser s3://BUCKET --delete
+      - name: Desplegar a dev (simulado)
+        run: |
+          {
+            echo "## Despliegue simulado a dev"
+            echo "Commit: \`$GITHUB_SHA\`"
+            echo
+            du -sh dist/*/browser | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
