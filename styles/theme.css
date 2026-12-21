@@ -1,0 +1,59 @@
+/* Tema compartido por el shell y el microfrontend. */
+:root {
+  --azul: #364b9f;
+  --azul-oscuro: #2b3c7f;
+  --azul-claro: #e5e8f3;
+  --naranja: #ff8500;
+  --titulo: #1e293b;
+  --borde: #eaecf5;
+
+  --bs-body-font-family: Roboto, sans-serif;
+  --bs-body-color: #475569;
+  --bs-primary: var(--azul);
+  --bs-primary-rgb: 54, 75, 159;
+  --bs-heading-color: var(--titulo);
+  --bs-border-color: var(--borde);
+  --bs-border-radius: 8px;
+}
+
+.btn {
+  --bs-btn-border-radius: 8px;
+  --bs-btn-font-weight: 500;
+  --bs-btn-padding-y: 0.6rem;
+}
+
+.btn-sm {
+  --bs-btn-padding-y: 0.35rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--azul);
+  --bs-btn-border-color: var(--azul);
+  --bs-btn-hover-bg: var(--azul-oscuro);
+  --bs-btn-hover-border-color: var(--azul-oscuro);
+  --bs-btn-active-bg: var(--azul-oscuro);
+  --bs-btn-active-border-color: var(--azul-oscuro);
+  --bs-btn-disabled-bg: var(--azul);
+  --bs-btn-disabled-border-color: var(--azul);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--azul);
+  --bs-btn-border-color: var(--azul);
+  --bs-btn-hover-bg: var(--azul);
+  --bs-btn-hover-border-color: var(--azul);
+  --bs-btn-active-bg: var(--azul-oscuro);
+  --bs-btn-active-border-color: var(--azul-oscuro);
+}
+
+.form-control,
+.form-select {
+  border-color: #abaeb0;
+  padding-block: 0.6rem;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}

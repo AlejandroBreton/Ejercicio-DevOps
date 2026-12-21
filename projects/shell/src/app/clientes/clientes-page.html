@@ -1,0 +1,160 @@
+<header class="portada">
+  <svg class="curva" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-40 90 C 120 130 160 330 380 250 S 640 10 780 60 S 930 330 1240 150" />
+  </svg>
+  <div class="container-xl text-center position-relative">
+    <h1>Administra tus <span>clientes</span></h1>
+    <p class="fs-5 mb-4">Registra sus datos y asígnalos a la empresa a la que pertenecen.</p>
+    <button
+      class="btn btn-primary px-5"
+      type="button"
+      (click)="abrir({ tipo: 'formulario', cliente: null })"
+    >
+      Agregar cliente
+    </button>
+  </div>
+</header>
+
+<main class="container-xl pb-5">
+  <div aria-live="polite">
+    @if (aviso()) {
+      <div class="alert alert-success">{{ aviso() }}</div>
+    }
+  </div>
+
+  @if (estado() === 'cargando') {
+    <p class="tarjeta" role="status">Cargando clientes…</p>
+  } @else if (estado() === 'error') {
+    <div class="alert alert-danger" role="alert">
+      <p>No se pudieron cargar los clientes. Revisa que la API esté encendida en el puerto 3000.</p>
+      <button class="btn btn-outline-primary" type="button" (click)="cargar()">Reintentar</button>
+    </div>
+  } @else {
+    <section class="tarjeta" aria-label="Lista de clientes">
+      <div class="buscador mb-3">
+        <label class="form-label" for="busqueda">Buscar cliente</label>
+        <input
+          #texto
+          class="form-control"
+          id="busqueda"
+          type="search"
+          placeholder="Nombre, correo, puesto o empresa"
+          [value]="busqueda()"
+          (input)="busqueda.set(texto.value)"
+        />
+      </div>
+
+      @if (filtrados().length) {
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">Cliente</th>
+              <th scope="col">Contacto</th>
+              <th scope="col">Puesto y rol</th>
+              <th scope="col">Empresa</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (cliente of filtrados(); track cliente.id) {
+              <tr>
+                <td>
+                  <strong>{{ cliente.nombre }} {{ cliente.apellido }}</strong>
+                  <div class="small">{{ cliente.direccion }}</div>
+                </td>
+                <td>
+                  <a [href]="'mailto:' + cliente.correo">{{ cliente.correo }}</a>
+                  <div class="small">{{ cliente.telefono }}</div>
+                </td>
+                <td>
+                  {{ cliente.puesto }}
+                  <div class="small">{{ cliente.rol }}</div>
+                </td>
+                <td>{{ empresaDe(cliente) || 'Sin empresa' }}</td>
+                <td>
+                  <div class="d-flex gap-2">
+                    <button
+                      class="btn btn-sm btn-primary"
+                      type="button"
+                      [attr.aria-label]="'Empresa de ' + cliente.nombre + ' ' + cliente.apellido"
+                      (click)="abrir({ tipo: 'empresa', cliente })"
+                    >
+                      Empresa
+                    </button>
+                    <button
+                      class="btn btn-sm btn-outline-primary"
+                      type="button"
+                      [attr.aria-label]="'Editar a ' + cliente.nombre + ' ' + cliente.apellido"
+                      (click)="abrir({ tipo: 'formulario', cliente })"
+                    >
+                      Editar
+                    </button>
+                    <button
+                      class="btn btn-sm btn-outline-danger"
+                      type="button"
+                      [attr.aria-label]="'Eliminar a ' + cliente.nombre + ' ' + cliente.apellido"
+                      (click)="abrir({ tipo: 'eliminar', cliente })"
+                    >
+                      Eliminar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p class="text-center py-4 mb-0">
+          {{
+            clientes().length
+              ? 'Ningún cliente coincide con la búsqueda.'
+              : 'Todavía no hay clientes. Agrega el primero.'
+          }}
+        </p>
+      }
+    </section>
+  }
+</main>
+
+<dialog #dialogo (cancel)="$event.preventDefault(); cerrar()">
+  @if (errorPanel()) {
+    <div class="alert alert-danger" role="alert">{{ errorPanel() }}</div>
+  }
+  @if (panel(); as p) {
+    @switch (p.tipo) {
+      @case ('formulario') {
+        <app-cliente-form
+          [cliente]="p.cliente"
+          [ocupado]="ocupado()"
+          (guardar)="guardar(p.cliente, $event)"
+          (cancelar)="cerrar()"
+        />
+      }
+      @case ('empresa') {
+        <app-empresa-remota
+          [cliente]="p.cliente"
+          (asignada)="empresaAsignada(p.cliente, $event)"
+          (cancelar)="cerrar()"
+        />
+      }
+      @case ('eliminar') {
+        <h2 class="h4">Eliminar cliente</h2>
+        <p>
+          Se borrará a {{ p.cliente.nombre }} {{ p.cliente.apellido }}. Esta acción no se puede
+          deshacer.
+        </p>
+        <div class="d-flex justify-content-end gap-2">
+          <button class="btn btn-outline-primary" type="button" (click)="cerrar()">Cancelar</button>
+          <button
+            class="btn btn-danger"
+            type="button"
+            [disabled]="ocupado()"
+            (click)="eliminar(p.cliente)"
+          >
+            Eliminar cliente
+          </button>
+        </div>
+      }
+    }
+  }
+</dialog>

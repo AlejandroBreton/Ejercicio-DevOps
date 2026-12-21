@@ -1,0 +1,42 @@
+{
+  "clientes": [
+    {
+      "id": 1,
+      "nombre": "Mariana",
+      "apellido": "López Ortega",
+      "correo": "mariana.lopez@example.com",
+      "direccion": "Av. Reforma 100, Cuauhtémoc, CDMX",
+      "telefono": "5550100101",
+      "puesto": "Gerente de RH",
+      "rol": "Administrador",
+      "empresaId": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Jorge",
+      "apellido": "Ramírez Soto",
+      "correo": "jorge.ramirez@example.com",
+      "direccion": "Calle Hidalgo 25, Centro, Puebla",
+      "telefono": "2220100102",
+      "puesto": "Contador",
+      "rol": "Operador",
+      "empresaId": 2
+    },
+    {
+      "id": 3,
+      "nombre": "Lucía",
+      "apellido": "Hernández Vega",
+      "correo": "lucia.hernandez@example.com",
+      "direccion": "Av. Vallarta 300, Guadalajara, Jalisco",
+      "telefono": "3330100103",
+      "puesto": "Analista de compras",
+      "rol": "Consulta",
+      "empresaId": null
+    }
+  ],
+  "empresas": [
+    { "id": 1, "nombre": "Comercial del Valle" },
+    { "id": 2, "nombre": "Logística Norte" },
+    { "id": 3, "nombre": "Servicios Integrales MX" }
+  ]
+}

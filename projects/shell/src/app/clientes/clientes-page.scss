@@ -1,0 +1,104 @@
+.portada {
+  overflow: hidden;
+  padding: 4rem 0 9rem;
+  position: relative;
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    letter-spacing: -0.02em;
+
+    span {
+      color: var(--naranja);
+    }
+  }
+}
+
+.curva {
+  bottom: -60px;
+  height: 220px;
+  left: 0;
+  position: absolute;
+  width: 100%;
+
+  path {
+    fill: none;
+    stroke: var(--naranja);
+    stroke-width: 60;
+  }
+}
+
+main {
+  margin-top: -4.5rem;
+  position: relative;
+}
+
+.tarjeta {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgb(30 41 59 / 8%);
+  padding: 1.5rem;
+}
+
+.buscador {
+  max-width: 24rem;
+}
+
+table {
+  --bs-table-color: var(--bs-body-color);
+}
+
+th,
+strong {
+  color: var(--titulo);
+}
+
+td a {
+  color: var(--azul);
+  overflow-wrap: anywhere;
+}
+
+dialog {
+  border: 0;
+  border-radius: 16px;
+  color: inherit;
+  max-width: 40rem;
+  padding: 1.5rem;
+  width: calc(100% - 2rem);
+
+  &::backdrop {
+    background: rgb(30 41 59 / 55%);
+  }
+}
+
+// En pantallas chicas cada fila se muestra como una ficha.
+@media (max-width: 991.98px) {
+  .tarjeta {
+    padding: 1rem;
+  }
+
+  thead {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+
+  tr {
+    border-top: 1px solid var(--borde);
+    padding: 0.75rem 0;
+  }
+
+  td {
+    border: 0;
+    padding: 0.3rem 0;
+  }
+}
