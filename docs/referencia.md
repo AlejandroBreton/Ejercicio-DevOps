@@ -6,6 +6,7 @@
 
 | Commit | Fecha | Mensaje |
 |---|---|---|
+| `53a094c` | 2026-12-21 | Actualiza la referencia técnica en cada push a main |
 | `8868b58` | 2026-12-21 | Documentación técnica del proyecto |
 | `db06586` | 2026-12-21 | Workflow de build y despliegue simulado a dev |
 | `cc66313` | 2026-12-21 | Estilo Liquid Glass en navbar, lista y diálogos |
