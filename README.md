@@ -25,9 +25,10 @@ Abre http://localhost:4200. Los cambios se guardan en `api/db.json`. Si editas e
 
 La API corre sin `--watch` porque se reiniciaba con sus propias escrituras. `--foreignKeySuffix _ref` evita que falle al borrar clientes con `empresaId` en `null`.
 
-## Pruebas y build
+## Lint, pruebas y build
 
 ```bash
+npm run lint
 npm test
 npm run build
 ```

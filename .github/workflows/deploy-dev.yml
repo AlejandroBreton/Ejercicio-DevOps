@@ -10,6 +10,18 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -33,7 +45,7 @@ jobs:
           retention-days: 14
 
   deploy-dev:
-    needs: build
+    needs: [lint, build]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -62,7 +74,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   docs:
-    needs: build
+    needs: [lint, build]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -79,6 +79,7 @@
 | `npm run build` | `npm run build:empresa && npm run build:shell` |
 | `npm run build:empresa` | `ng build mfe-empresa` |
 | `npm run build:shell` | `ng build shell` |
+| `npm run lint` | `eslint . --max-warnings 0` |
 | `npm run test` | `concurrently -n shell,empresa "npm:test:shell" "npm:test:empresa"` |
 | `npm run test:shell` | `ng test shell --watch=false` |
 | `npm run test:empresa` | `ng test mfe-empresa --watch=false` |
@@ -98,15 +99,19 @@
 | `@angular/forms` | 22.3.4 |
 | `@angular/platform-browser` | 22.3.4 |
 | `@angular/router` | 22.3.4 |
+| `@eslint/js` | 10.0.1 |
 | `@fontsource/roboto` | 5.3.1 |
 | `@softarc/native-federation-orchestrator` | 4.11.0 |
+| `angular-eslint` | 22.8.0 |
 | `bootstrap` | 5.3.9 |
 | `concurrently` | 10.1.0 |
 | `es-module-shims` | 2.8.4 |
+| `eslint` | 10.17.0 |
 | `jsdom` | 28.1.0 |
 | `json-server` | 0.17.4 |
 | `prettier` | 3.10.3 |
 | `rxjs` | 7.8.2 |
 | `tslib` | 2.9.1 |
 | `typescript` | 6.0.3 |
+| `typescript-eslint` | 8.77.0 |
 | `vitest` | 4.1.12 |

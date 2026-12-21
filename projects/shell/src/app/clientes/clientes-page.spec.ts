@@ -9,7 +9,9 @@ import { CARGAR_EMPRESA } from './empresa-remota';
 
 @Component({
   selector: 'app-empresa-falsa',
-  template: `<button id="asignar" (click)="asignada.emit({ id: 9, nombre: 'Nueva SA' })"></button>`,
+  template: `<button id="asignar" (click)="asignada.emit({ id: 9, nombre: 'Nueva SA' })">
+    Asignar
+  </button>`,
 })
 class EmpresaFalsa {
   readonly clienteId = input<number>();

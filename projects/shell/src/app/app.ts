@@ -7,7 +7,12 @@ import { ClientesPage } from './clientes/clientes-page';
   selector: 'app-root',
   imports: [RouterLink, RouterOutlet],
   template: `
-    <svg class="fondo" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <svg
+      class="fondo"
+      viewBox="0 0 1200 800"
+      preserveAspectRatio="xMidYMin slice"
+      aria-hidden="true"
+    >
       <defs>
         <linearGradient id="cinta" x1="0" x2="1">
           <stop offset="0" stop-color="#ff8500" />
