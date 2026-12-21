@@ -10,6 +10,8 @@ Sitio responsivo en Angular y Bootstrap para administrar clientes. La empresa de
 
 El shell carga el microfrontend en tiempo de ejecución con Native Federation. Su dirección está en `projects/shell/public/federation.manifest.json`.
 
+La arquitectura, la API y el despliegue se explican en la [documentación técnica](docs/documentacion-tecnica.md).
+
 ## Correr en tu equipo
 
 Requiere Node 24.15 o más nuevo de la versión 24 (con nvm: `nvm use`).
