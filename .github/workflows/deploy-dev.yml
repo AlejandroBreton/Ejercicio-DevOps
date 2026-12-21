@@ -60,3 +60,35 @@ jobs:
             echo
             du -sh dist/*/browser | sed 's/^/- /'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  docs:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: docs
+    permissions:
+      contents: write # solo esta etapa puede escribir en el repo
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0 # el historial completo, para listar los cambios
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: node scripts/actualizar-docs.mjs
+      # Los push con el token del workflow no lo disparan otra vez, así que no hay ciclo.
+      - name: Guardar la documentación si cambió
+        run: |
+          git add docs/referencia.md
+          if git diff --cached --quiet; then
+            echo "Sin cambios en la documentación"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualiza docs/referencia.md"
+          git pull --rebase origin main
+          git push origin HEAD:main

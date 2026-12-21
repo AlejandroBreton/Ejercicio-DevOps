@@ -1,6 +1,6 @@
 # Documentación técnica
 
-CRUD de clientes con dos aplicaciones Angular independientes: un shell y un microfrontend que asigna la empresa de cada cliente. Para una introducción rápida, lee el [README](../README.md).
+CRUD de clientes con dos aplicaciones Angular independientes: un shell y un microfrontend que asigna la empresa de cada cliente. Para una introducción rápida, lee el [README](../README.md). Las versiones, los tipos, las pruebas y los últimos cambios se actualizan solos en la [referencia generada](referencia.md).
 
 ## Tecnologías
 
@@ -148,10 +148,13 @@ La carga real del microfrontend no tiene prueba automática. Revísala en el nav
 
 ## Integración y despliegue
 
-El workflow `deploy-dev.yml` tiene dos etapas:
+El workflow `deploy-dev.yml` tiene tres etapas:
 
 1. **`build`:** corre en cada push a `main`, en cada PR y a mano. Instala, prueba, compila y guarda `dist/` como `sitio-<commit>` durante 14 días.
 2. **`deploy-dev`:** corre solo en `main` si `build` pasa. Descarga ese archivo, revisa que esté completo y registra el despliegue en el ambiente `dev`.
+3. **`docs`:** corre solo en `main` si `build` pasa. Genera `docs/referencia.md` con `scripts/actualizar-docs.mjs` y, si cambió, lo guarda en un commit de `github-actions[bot]`.
+
+Como ese commit llega a `main` después del tuyo, ejecuta `git pull --rebase` antes de tu siguiente push. Los textos explicativos de este documento se siguen editando a mano.
 
 **El despliegue es simulado:** no publica el sitio en ningún servidor.
 

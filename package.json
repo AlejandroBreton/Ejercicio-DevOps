@@ -12,7 +12,8 @@
     "build:shell": "ng build shell",
     "test": "concurrently -n shell,empresa \"npm:test:shell\" \"npm:test:empresa\"",
     "test:shell": "ng test shell --watch=false",
-    "test:empresa": "ng test mfe-empresa --watch=false"
+    "test:empresa": "ng test mfe-empresa --watch=false",
+    "docs": "node scripts/actualizar-docs.mjs"
   },
   "private": true,
   "packageManager": "npm@12.2.3",
