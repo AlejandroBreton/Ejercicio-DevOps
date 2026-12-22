@@ -1,11 +1,11 @@
-import { Component, signal } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Component, computed, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { ClientesPage } from './clientes/clientes-page';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   template: `
     <svg
       class="fondo"
@@ -28,8 +28,24 @@ import { ClientesPage } from './clientes/clientes-page';
     <div class="container-xl sticky-top pt-3">
       <nav class="barra vidrio" aria-label="Principal">
         <a class="marca" routerLink="/clientes"><span>Mi</span>cartera</a>
-        @if (pagina(); as p) {
-          <button class="btn btn-primary" type="button" (click)="p.nuevo()">Nuevo cliente</button>
+        <a
+          class="enlace ms-auto"
+          routerLink="/clientes"
+          routerLinkActive="activo"
+          ariaCurrentWhenActive="page"
+          >Clientes</a
+        >
+        <a
+          class="enlace"
+          routerLink="/ranking"
+          routerLinkActive="activo"
+          ariaCurrentWhenActive="page"
+          >Ranking</a
+        >
+        @if (clientes(); as p) {
+          <button class="btn btn-primary d-none d-md-block ms-2" type="button" (click)="p.nuevo()">
+            Nuevo cliente
+          </button>
         }
       </nav>
     </div>
@@ -59,8 +75,23 @@ import { ClientesPage } from './clientes/clientes-page';
       align-items: center;
       border-radius: 999px;
       display: flex;
-      justify-content: space-between;
+      gap: 0.25rem;
+      min-height: 4.1rem;
       padding: 0.6rem 0.6rem 0.6rem 1.25rem;
+    }
+    .enlace {
+      border-radius: 999px;
+      color: var(--titulo);
+      font-weight: 500;
+      padding: 0.6rem 0.9rem;
+      text-decoration: none;
+    }
+    .enlace:hover {
+      background: rgb(255 255 255 / 50%);
+    }
+    .activo {
+      background: rgb(255 255 255 / 75%);
+      color: var(--azul-oscuro);
     }
     .marca {
       color: var(--titulo);
@@ -79,5 +110,10 @@ import { ClientesPage } from './clientes/clientes-page';
   `,
 })
 export class App {
-  protected readonly pagina = signal<ClientesPage | null>(null);
+  protected readonly pagina = signal<unknown>(null);
+  // El botón de alta solo aparece en la página que tiene el formulario.
+  protected readonly clientes = computed(() => {
+    const pagina = this.pagina();
+    return pagina instanceof ClientesPage ? pagina : null;
+  });
 }

@@ -16,7 +16,11 @@ export class ClientesApi {
   }
 
   crear(datos: DatosCliente) {
-    return this.http.post<Cliente>('/api/clientes', { ...datos, empresaId: null });
+    return this.http.post<Cliente>('/api/clientes', {
+      ...datos,
+      empresaId: null,
+      puntuacion: null,
+    });
   }
 
   // PATCH conserva la empresa, que administra el microfrontend.

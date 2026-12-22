@@ -31,6 +31,7 @@ const ana: Cliente = {
   puesto: 'Contadora',
   rol: 'Operador',
   empresaId: 1,
+  puntuacion: 80,
 };
 const luis: Cliente = {
   ...ana,
@@ -107,7 +108,12 @@ describe('ClientesPage', () => {
     escribir('#rol', 'Consulta', 'change');
     await clic('form button[type=submit]');
     const peticion = http.expectOne({ method: 'POST', url: '/api/clientes' });
-    expect(peticion.request.body).toEqual({ ...datos, rol: 'Consulta', empresaId: null });
+    expect(peticion.request.body).toEqual({
+      ...datos,
+      rol: 'Consulta',
+      empresaId: null,
+      puntuacion: null,
+    });
     peticion.flush({ ...peticion.request.body, id: 3 });
     await fixture.whenStable();
     expect(html.querySelectorAll('tbody tr').length).toBe(3);

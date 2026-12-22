@@ -9,7 +9,8 @@
       "telefono": "5550100101",
       "puesto": "Gerente de RH",
       "rol": "Administrador",
-      "empresaId": 1
+      "empresaId": 1,
+      "puntuacion": 96
     },
     {
       "id": 2,
@@ -20,7 +21,8 @@
       "telefono": "2220100102",
       "puesto": "Contador",
       "rol": "Operador",
-      "empresaId": 2
+      "empresaId": 2,
+      "puntuacion": 74
     },
     {
       "id": 3,
@@ -31,12 +33,130 @@
       "telefono": "3330100103",
       "puesto": "Analista de compras",
       "rol": "Consulta",
-      "empresaId": null
+      "empresaId": null,
+      "puntuacion": 58
+    },
+    {
+      "id": 4,
+      "nombre": "Andrés",
+      "apellido": "Castillo Mora",
+      "correo": "andres.castillo@example.com",
+      "direccion": "Av. Universidad 450, Coyoacán, CDMX",
+      "telefono": "5550100104",
+      "puesto": "Director comercial",
+      "rol": "Administrador",
+      "empresaId": 3,
+      "puntuacion": 91
+    },
+    {
+      "id": 5,
+      "nombre": "Fernanda",
+      "apellido": "Ruiz Salgado",
+      "correo": "fernanda.ruiz@example.com",
+      "direccion": "Calle Morelos 18, Centro, Querétaro",
+      "telefono": "4420100105",
+      "puesto": "Jefa de operaciones",
+      "rol": "Operador",
+      "empresaId": 1,
+      "puntuacion": 88
+    },
+    {
+      "id": 6,
+      "nombre": "Diego",
+      "apellido": "Navarro Peña",
+      "correo": "diego.navarro@example.com",
+      "direccion": "Av. Juárez 210, Centro, Puebla",
+      "telefono": "2220100106",
+      "puesto": "Coordinador de logística",
+      "rol": "Operador",
+      "empresaId": 2,
+      "puntuacion": 83
+    },
+    {
+      "id": 7,
+      "nombre": "Valeria",
+      "apellido": "Méndez Cruz",
+      "correo": "valeria.mendez@example.com",
+      "direccion": "Calle Allende 77, Centro, Monterrey",
+      "telefono": "8180100107",
+      "puesto": "Analista financiera",
+      "rol": "Consulta",
+      "empresaId": 3,
+      "puntuacion": 79
+    },
+    {
+      "id": 8,
+      "nombre": "Ricardo",
+      "apellido": "Flores Ibarra",
+      "correo": "ricardo.flores@example.com",
+      "direccion": "Blvd. Hidalgo 95, León, Guanajuato",
+      "telefono": "4770100108",
+      "puesto": "Supervisor de almacén",
+      "rol": "Operador",
+      "empresaId": 2,
+      "puntuacion": 47
+    },
+    {
+      "id": 9,
+      "nombre": "Paola",
+      "apellido": "Guzmán Ríos",
+      "correo": "paola.guzman@example.com",
+      "direccion": "Calle 60 número 310, Mérida, Yucatán",
+      "telefono": "9990100109",
+      "puesto": "Asistente administrativa",
+      "rol": "Consulta",
+      "empresaId": 1,
+      "puntuacion": 39
+    },
+    {
+      "id": 10,
+      "nombre": "Emilio",
+      "apellido": "Torres Lara",
+      "correo": "emilio.torres@example.com",
+      "direccion": "Av. Insurgentes 820, Benito Juárez, CDMX",
+      "telefono": "5550100110",
+      "puesto": "Ejecutivo de ventas",
+      "rol": "Consulta",
+      "empresaId": null,
+      "puntuacion": 31
+    },
+    {
+      "id": 11,
+      "nombre": "Sofía",
+      "apellido": "Delgado Campos",
+      "correo": "sofia.delgado@example.com",
+      "direccion": "Av. México 145, Guadalajara, Jalisco",
+      "telefono": "3330100111",
+      "puesto": "Coordinadora de compras",
+      "rol": "Operador",
+      "empresaId": 3,
+      "puntuacion": 24
+    },
+    {
+      "id": 12,
+      "nombre": "Héctor",
+      "apellido": "Aguilar Nieto",
+      "correo": "hector.aguilar@example.com",
+      "direccion": "Calle Zaragoza 62, Centro, Toluca",
+      "telefono": "7220100112",
+      "puesto": "Auxiliar contable",
+      "rol": "Consulta",
+      "empresaId": null,
+      "puntuacion": 12
     }
   ],
   "empresas": [
-    { "id": 1, "nombre": "Comercial del Valle" },
-    { "id": 2, "nombre": "Logística Norte" },
-    { "id": 3, "nombre": "Servicios Integrales MX" }
+    {
+      "id": 1,
+      "nombre": "Comercial del Valle"
+    },
+    {
+      "id": 2,
+      "nombre": "Logística Norte"
+    },
+    {
+      "id": 3,
+      "nombre": "Servicios Integrales MX"
+    }
   ]
 }

@@ -127,3 +127,47 @@ h3 {
     transition: none;
   }
 }
+
+/* Piezas compartidas por las páginas del shell. */
+.portada {
+  padding: 4.5rem 0 3.5rem;
+}
+
+.portada h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  letter-spacing: -0.02em;
+}
+
+.portada h1 span {
+  background: linear-gradient(100deg, #e86a00, #c2410c);
+  background-clip: text;
+  color: transparent;
+}
+
+.tarjeta {
+  border-radius: 28px;
+  padding: 1.5rem;
+}
+
+.tarjeta strong {
+  color: var(--titulo);
+}
+
+.inicial {
+  background: linear-gradient(145deg, #5468bd, var(--azul-oscuro));
+  border-radius: 50%;
+  box-shadow: inset 0 1px 2px rgb(255 255 255 / 55%);
+  color: #fff;
+  flex: none;
+  font-weight: 500;
+  height: 2.75rem;
+  line-height: 2.75rem;
+  text-align: center;
+  width: 2.75rem;
+}
+
+@media (max-width: 991.98px) {
+  .tarjeta {
+    padding: 1rem;
+  }
+}

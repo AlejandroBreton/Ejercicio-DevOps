@@ -13,6 +13,7 @@ export interface DatosCliente {
 export interface Cliente extends DatosCliente {
   id: number;
   empresaId: number | null;
+  puntuacion: number | null;
 }
 
 export interface Empresa {

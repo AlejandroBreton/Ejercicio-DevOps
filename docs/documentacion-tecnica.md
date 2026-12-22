@@ -46,6 +46,7 @@ El componente del microfrontend se ejecuta dentro de la página del shell. Por e
 | --------------- | ------------------------------------------------------------------ |
 | `App`           | Muestra la navbar y abre el alta desde el botón "Nuevo cliente"    |
 | `ClientesPage`  | Guarda el estado de la lista, la búsqueda, los avisos y el diálogo |
+| `RankingPage`   | Muestra a los 5 clientes con mayor y a los 5 con menor puntuación  |
 | `ClienteForm`   | Valida y emite los datos; no llama a la API                        |
 | `EmpresaRemota` | Carga el microfrontend y conecta sus entradas y salidas            |
 | `ClientesApi`   | Reúne las llamadas HTTP del shell                                  |
@@ -97,8 +98,11 @@ Si el nombre escrito ya existe, sin distinguir mayúsculas, se usa esa empresa e
 | `puesto`             | texto           | Obligatorio                              |
 | `rol`                | texto           | `Administrador`, `Operador` o `Consulta` |
 | `empresaId`          | número o `null` | Lo cambia solo el microfrontend          |
+| `puntuacion`         | número o `null` | De 0 a 100; no se edita en el formulario |
 
 El `rol` es un dato del cliente. No controla permisos en la aplicación.
+
+La `puntuacion` de los clientes de ejemplo es ficticia. Un cliente nuevo empieza en `null` y no aparece en el ranking hasta que la API le asigne un valor. Con menos de 10 clientes puntuados, la lista de peores muestra menos de 5 para no repetir a nadie.
 
 ### Empresa
 
@@ -109,14 +113,14 @@ El `rol` es un dato del cliente. No controla permisos en la aplicación.
 
 ## API
 
-| Método   | Ruta                | Quién la usa                                |
-| -------- | ------------------- | ------------------------------------------- |
-| `GET`    | `/api/clientes`     | Shell                                       |
-| `POST`   | `/api/clientes`     | Shell; envía `empresaId: null`              |
-| `PATCH`  | `/api/clientes/:id` | Shell (datos) y microfrontend (`empresaId`) |
-| `DELETE` | `/api/clientes/:id` | Shell                                       |
-| `GET`    | `/api/empresas`     | Shell y microfrontend                       |
-| `POST`   | `/api/empresas`     | Microfrontend                               |
+| Método   | Ruta                | Quién la usa                                      |
+| -------- | ------------------- | ------------------------------------------------- |
+| `GET`    | `/api/clientes`     | Shell                                             |
+| `POST`   | `/api/clientes`     | Shell; envía `empresaId` y `puntuacion` en `null` |
+| `PATCH`  | `/api/clientes/:id` | Shell (datos) y microfrontend (`empresaId`)       |
+| `DELETE` | `/api/clientes/:id` | Shell                                             |
+| `GET`    | `/api/empresas`     | Shell y microfrontend                             |
+| `POST`   | `/api/empresas`     | Microfrontend                                     |
 
 La edición usa `PATCH` para no sobrescribir la empresa. Las validaciones están solo en el navegador: `json-server` acepta cualquier dato.
 
@@ -146,7 +150,7 @@ npm start
 
 ### Pruebas
 
-- **Shell:** navbar, lista, búsqueda sin acentos, alta, edición, error al borrar y asignación de empresa con un microfrontend falso.
+- **Shell:** navbar, lista, búsqueda sin acentos, alta, edición, error al borrar, asignación de empresa con un microfrontend falso y ranking.
 - **Microfrontend:** cambio de empresa, alta de una nueva, nombres repetidos y error al guardar.
 
 La carga real del microfrontend no tiene prueba automática. Revísala en el navegador si cambias el contrato o la configuración de federación.

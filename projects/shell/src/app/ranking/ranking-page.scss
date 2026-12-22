@@ -1,0 +1,59 @@
+.mejores {
+  --tono: var(--azul);
+}
+
+.peores {
+  --tono: #c2410c;
+}
+
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  align-items: center;
+  border-top: 1px solid rgb(54 75 159 / 14%);
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+}
+
+.posicion {
+  color: var(--tono);
+  flex: none;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-align: center;
+  width: 1.5rem;
+}
+
+.datos {
+  flex: 1;
+  min-width: 0;
+}
+
+.barra {
+  background: rgb(54 75 159 / 12%);
+  border-radius: 999px;
+  height: 6px;
+  margin-top: 0.4rem;
+  overflow: hidden;
+
+  div {
+    background: var(--tono);
+    border-radius: inherit;
+    height: 100%;
+  }
+}
+
+.puntos {
+  color: var(--tono);
+  flex: none;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  min-width: 2.5rem;
+  text-align: right;
+}
