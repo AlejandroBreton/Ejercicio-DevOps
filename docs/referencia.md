@@ -6,6 +6,7 @@
 
 | Commit | Fecha | Mensaje |
 |---|---|---|
+| `e813b0f` | 2026-12-22 | Agrega ranking con los 5 mejores y los 5 peores clientes |
 | `dccaffe` | 2026-12-21 | Agrega lint con ESLint al proyecto y al workflow |
 | `53a094c` | 2026-12-21 | Actualiza la referencia técnica en cada push a main |
 | `8868b58` | 2026-12-21 | Documentación técnica del proyecto |
@@ -40,6 +41,7 @@
 | `Cliente` | Todos los de `DatosCliente` |  |
 | `Cliente` | `id` | `number` |
 | `Cliente` | `empresaId` | `number \| null` |
+| `Cliente` | `puntuacion` | `number \| null` |
 | `Empresa` | `id` | `number` |
 | `Empresa` | `nombre` | `string` |
 
@@ -61,12 +63,15 @@
 | `mfe-empresa` | crea una empresa nueva y la asigna |
 | `mfe-empresa` | pide el nombre y no duplica una empresa existente |
 | `mfe-empresa` | avisa si no se pudo guardar |
-| `shell` | muestra la barra con enlace a clientes |
+| `shell` | muestra la barra con enlaces a clientes y ranking |
 | `shell` | lista clientes con su empresa y busca sin acentos |
 | `shell` | no envía un formulario vacío y crea un cliente válido |
 | `shell` | edita sin tocar la empresa |
 | `shell` | conserva al cliente si falla el borrado y lo quita si funciona |
 | `shell` | muestra la empresa que asigna el microfrontend |
+| `shell` | ordena a los 5 mejores y a los 5 peores |
+| `shell` | no repite clientes si hay menos de 10 y omite a los que no tienen puntuación |
+| `shell` | muestra ambas listas y permite reintentar si falla la carga |
 
 ## Comandos
 
