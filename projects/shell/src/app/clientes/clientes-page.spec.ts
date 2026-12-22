@@ -1,50 +1,26 @@
-import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Component, input, output } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Cliente, Empresa } from './cliente';
+import { Empresa } from './cliente';
+import { ClientesDatos } from './clientes-datos';
 import { ClientesPage } from './clientes-page';
 import { CARGAR_EMPRESA } from './empresa-remota';
 
 @Component({
   selector: 'app-empresa-falsa',
-  template: `<button id="asignar" (click)="asignada.emit({ id: 9, nombre: 'Nueva SA' })">
-    Asignar
-  </button>`,
+  template: `<button id="asignar" (click)="asignada.emit('Nueva SA')">Asignar</button>`,
 })
 class EmpresaFalsa {
-  readonly clienteId = input<number>();
+  readonly empresas = input<Empresa[]>();
   readonly nombreCliente = input<string>();
   readonly empresaId = input<number | null>();
-  readonly asignada = output<Empresa | null>();
+  readonly asignada = output<string | null>();
   readonly cancelar = output<void>();
 }
 
-const ana: Cliente = {
-  id: 1,
-  nombre: 'Ana',
-  apellido: 'Núñez',
-  correo: 'ana@example.com',
-  direccion: 'Calle 1',
-  telefono: '5550100101',
-  puesto: 'Contadora',
-  rol: 'Operador',
-  empresaId: 1,
-  puntuacion: 80,
-};
-const luis: Cliente = {
-  ...ana,
-  id: 2,
-  nombre: 'Luis',
-  apellido: 'Paz',
-  correo: 'luis@example.com',
-  empresaId: null,
-};
-
 describe('ClientesPage', () => {
   let fixture: ComponentFixture<ClientesPage>;
-  let http: HttpTestingController;
+  let datos: ClientesDatos;
   let html: HTMLElement;
 
   const clic = async (selector: string) => {
@@ -66,29 +42,23 @@ describe('ClientesPage', () => {
       this.open = false;
     };
     TestBed.configureTestingModule({
-      providers: [
-        provideHttpClient(),
-        provideHttpClientTesting(),
-        { provide: CARGAR_EMPRESA, useValue: async () => EmpresaFalsa },
-      ],
+      providers: [{ provide: CARGAR_EMPRESA, useValue: async () => EmpresaFalsa }],
     });
     fixture = TestBed.createComponent(ClientesPage);
     html = fixture.nativeElement;
-    http = TestBed.inject(HttpTestingController);
-    http.expectOne('/api/clientes').flush([ana, luis]);
-    http.expectOne('/api/empresas').flush([{ id: 1, nombre: 'Acme' }]);
+    datos = TestBed.inject(ClientesDatos);
     await fixture.whenStable();
   });
 
-  afterEach(() => http.verify());
+  const filas = () => html.querySelectorAll('tbody tr');
 
-  it('lista clientes con su empresa y busca sin acentos', async () => {
-    expect(html.querySelectorAll('tbody tr').length).toBe(2);
-    expect(html.textContent).toContain('Acme');
-    expect(html.textContent).toContain('Sin empresa');
-    escribir('#busqueda', 'nunez');
+  it('lista los clientes iniciales con su empresa y busca sin acentos', async () => {
+    expect(filas().length).toBe(12);
+    expect(filas()[0].textContent).toContain('Comercial del Valle');
+    expect(filas()[2].textContent).toContain('Sin empresa');
+    escribir('#busqueda', 'lopez');
     await fixture.whenStable();
-    expect(html.querySelectorAll('tbody tr').length).toBe(1);
+    expect(filas().length).toBe(1);
   });
 
   it('no envía un formulario vacío y crea un cliente válido', async () => {
@@ -96,7 +66,7 @@ describe('ClientesPage', () => {
     await clic('form button[type=submit]');
     expect(html.querySelectorAll('.invalid-feedback').length).toBe(7);
 
-    const datos = {
+    const nuevo = {
       nombre: 'Eva',
       apellido: 'Ríos',
       correo: 'eva@example.com',
@@ -104,48 +74,47 @@ describe('ClientesPage', () => {
       direccion: 'Calle 2',
       puesto: 'Directora',
     };
-    for (const [clave, valor] of Object.entries(datos)) escribir(`#${clave}`, valor);
+    for (const [clave, valor] of Object.entries(nuevo)) escribir(`#${clave}`, valor);
     escribir('#rol', 'Consulta', 'change');
     await clic('form button[type=submit]');
-    const peticion = http.expectOne({ method: 'POST', url: '/api/clientes' });
-    expect(peticion.request.body).toEqual({
-      ...datos,
+    expect(filas().length).toBe(13);
+    expect(datos.clientes().at(-1)).toEqual({
+      ...nuevo,
       rol: 'Consulta',
+      id: 13,
       empresaId: null,
       puntuacion: null,
     });
-    peticion.flush({ ...peticion.request.body, id: 3 });
-    await fixture.whenStable();
-    expect(html.querySelectorAll('tbody tr').length).toBe(3);
   });
 
-  it('edita sin tocar la empresa', async () => {
-    await clic('[aria-label="Editar a Ana Núñez"]');
-    escribir('#puesto', 'Gerente');
+  it('edita sin tocar la empresa ni la puntuación', async () => {
+    const antes = datos.clientes()[0];
+    await clic('[aria-label="Editar a Mariana López Ortega"]');
+    escribir('#puesto', 'Gerente general');
     await clic('form button[type=submit]');
-    const peticion = http.expectOne({ method: 'PATCH', url: '/api/clientes/1' });
-    expect(peticion.request.body).not.toHaveProperty('empresaId');
-    peticion.flush({ ...ana, puesto: 'Gerente' });
-    await fixture.whenStable();
-    expect(html.textContent).toContain('Gerente');
+    expect(filas()[0].textContent).toContain('Gerente general');
+    expect(datos.clientes()[0]).toEqual({ ...antes, puesto: 'Gerente general' });
   });
 
-  it('conserva al cliente si falla el borrado y lo quita si funciona', async () => {
-    await clic('[aria-label="Eliminar a Luis Paz"]');
+  it('elimina solo al cliente confirmado', async () => {
+    await clic('[aria-label="Eliminar a Jorge Ramírez Soto"]');
+    expect(filas().length).toBe(12);
     await clic('dialog .btn-danger');
-    http.expectOne({ method: 'DELETE', url: '/api/clientes/2' }).error(new ProgressEvent('error'));
-    await fixture.whenStable();
-    expect(html.querySelectorAll('tbody tr').length).toBe(2);
-    expect(html.querySelector('dialog .alert-danger')).not.toBeNull();
-    await clic('dialog .btn-danger');
-    http.expectOne({ method: 'DELETE', url: '/api/clientes/2' }).flush({});
-    await fixture.whenStable();
-    expect(html.querySelectorAll('tbody tr').length).toBe(1);
+    expect(filas().length).toBe(11);
+    expect(html.querySelector('tbody')!.textContent).not.toContain('Jorge');
   });
 
   it('muestra la empresa que asigna el microfrontend', async () => {
-    await clic('[aria-label="Empresa de Luis Paz"]');
+    await clic('[aria-label="Empresa de Lucía Hernández Vega"]');
     await clic('#asignar');
-    expect(html.querySelectorAll('tbody tr')[1].textContent).toContain('Nueva SA');
+    expect(filas()[2].textContent).toContain('Nueva SA');
+  });
+
+  it('reutiliza una empresa existente y permite quitarla', () => {
+    datos.asignarEmpresa(3, 'logística norte');
+    expect(datos.clientes()[2].empresaId).toBe(2);
+    expect(datos.empresas().length).toBe(3);
+    datos.asignarEmpresa(3, null);
+    expect(datos.clientes()[2].empresaId).toBeNull();
   });
 });

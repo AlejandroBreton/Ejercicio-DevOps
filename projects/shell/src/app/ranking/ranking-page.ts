@@ -1,8 +1,6 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { forkJoin } from 'rxjs';
+import { Component, computed, inject } from '@angular/core';
 
-import { Cliente, Empresa } from '../clientes/cliente';
-import { ClientesApi } from '../clientes/clientes-api';
+import { ClientesDatos } from '../clientes/clientes-datos';
 import { calcularRanking } from './ranking';
 
 @Component({
@@ -11,12 +9,9 @@ import { calcularRanking } from './ranking';
   styleUrl: './ranking-page.scss',
 })
 export class RankingPage {
-  private readonly api = inject(ClientesApi);
-  private readonly clientes = signal<Cliente[]>([]);
-  private readonly empresas = signal<Empresa[]>([]);
-  private readonly ranking = computed(() => calcularRanking(this.clientes()));
+  protected readonly datos = inject(ClientesDatos);
+  private readonly ranking = computed(() => calcularRanking(this.datos.clientes()));
 
-  protected readonly estado = signal<'cargando' | 'listo' | 'error'>('cargando');
   protected readonly listas = computed(() => [
     {
       clave: 'mejores',
@@ -31,24 +26,4 @@ export class RankingPage {
       clientes: this.ranking().peores,
     },
   ]);
-
-  constructor() {
-    this.cargar();
-  }
-
-  protected cargar() {
-    this.estado.set('cargando');
-    forkJoin([this.api.listar(), this.api.listarEmpresas()]).subscribe({
-      next: ([clientes, empresas]) => {
-        this.clientes.set(clientes);
-        this.empresas.set(empresas);
-        this.estado.set('listo');
-      },
-      error: () => this.estado.set('error'),
-    });
-  }
-
-  protected empresaDe(cliente: Cliente) {
-    return this.empresas().find((e) => e.id === cliente.empresaId)?.nombre ?? 'Sin empresa';
-  }
 }

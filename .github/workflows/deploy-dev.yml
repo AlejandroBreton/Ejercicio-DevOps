@@ -40,7 +40,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: sitio-${{ github.sha }}
-          path: dist/
+          path: dist/shell/browser/
           if-no-files-found: error
           retention-days: 14
 
@@ -55,22 +55,21 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: sitio-${{ github.sha }}
-          path: dist
+          path: sitio
       - name: Revisar que el build esté completo
         run: |
-          for app in shell mfe-empresa; do
-            test -s "dist/$app/browser/index.html"
-            test -s "dist/$app/browser/remoteEntry.json"
-          done
+          test -s sitio/index.html
+          test -s sitio/remoteEntry.json
+          test -s sitio/mfe-empresa/remoteEntry.json
       # Despliegue simulado: aquí irá la publicación real, por ejemplo
-      # aws s3 sync dist/shell/browser s3://BUCKET --delete
+      # aws s3 sync sitio s3://BUCKET --delete
       - name: Desplegar a dev (simulado)
         run: |
           {
             echo "## Despliegue simulado a dev"
             echo "Commit: \`$GITHUB_SHA\`"
             echo
-            du -sh dist/*/browser | sed 's/^/- /'
+            du -sh sitio | sed 's/^/- /'
           } >> "$GITHUB_STEP_SUMMARY"
 
   docs:

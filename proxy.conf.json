@@ -1,7 +1,7 @@
 {
-  "/api": {
-    "target": "http://localhost:3000",
+  "/mfe-empresa": {
+    "target": "http://localhost:4201",
     "secure": false,
-    "pathRewrite": { "^/api": "" }
+    "pathRewrite": { "^/mfe-empresa": "" }
   }
 }

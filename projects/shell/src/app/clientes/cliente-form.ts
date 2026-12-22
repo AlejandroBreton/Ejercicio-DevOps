@@ -53,16 +53,13 @@ const conTexto = Validators.pattern(/\S/);
         <button class="btn btn-outline-primary" type="button" (click)="cancelar.emit()">
           Cancelar
         </button>
-        <button class="btn btn-primary" type="submit" [disabled]="ocupado()">
-          {{ ocupado() ? 'Guardando…' : 'Guardar cliente' }}
-        </button>
+        <button class="btn btn-primary" type="submit">Guardar cliente</button>
       </div>
     </form>
   `,
 })
 export class ClienteForm implements OnInit {
   readonly cliente = input<Cliente | null>(null);
-  readonly ocupado = input(false);
   readonly guardar = output<DatosCliente>();
   readonly cancelar = output<void>();
 
@@ -140,7 +137,7 @@ export class ClienteForm implements OnInit {
 
   protected enviar() {
     this.form.markAllAsTouched();
-    if (this.form.invalid || this.ocupado()) return;
+    if (this.form.invalid) return;
     const datos = this.form.getRawValue();
     for (const clave of Object.keys(datos) as (keyof DatosCliente)[]) {
       datos[clave] = datos[clave].trim();

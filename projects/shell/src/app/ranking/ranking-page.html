@@ -6,50 +6,41 @@
 </header>
 
 <main class="container-xl pb-5">
-  @if (estado() === 'cargando') {
-    <p class="tarjeta vidrio vidrio-denso" role="status">Cargando ranking…</p>
-  } @else if (estado() === 'error') {
-    <div class="alert alert-danger" role="alert">
-      <p>No se pudo cargar el ranking. Revisa que la API esté encendida en el puerto 3000.</p>
-      <button class="btn btn-outline-primary" type="button" (click)="cargar()">Reintentar</button>
-    </div>
-  } @else {
-    <div class="row g-4">
-      @for (lista of listas(); track lista.clave) {
-        <div class="col-lg-6">
-          <section
-            [class]="'tarjeta vidrio vidrio-denso h-100 ' + lista.clave"
-            [attr.aria-labelledby]="lista.clave"
-          >
-            <h2 class="h4 mb-1" [id]="lista.clave">{{ lista.titulo }}</h2>
-            <p class="small">{{ lista.detalle }}</p>
-            @if (lista.clientes.length) {
-              <ol>
-                @for (cliente of lista.clientes; track cliente.id; let i = $index) {
-                  <li>
-                    <span class="posicion" aria-hidden="true">{{ i + 1 }}</span>
-                    <span class="inicial" aria-hidden="true"
-                      >{{ cliente.nombre[0] }}{{ cliente.apellido[0] }}</span
-                    >
-                    <div class="datos">
-                      <strong>{{ cliente.nombre }} {{ cliente.apellido }}</strong>
-                      <div class="small">{{ empresaDe(cliente) }}</div>
-                      <div class="barra" aria-hidden="true">
-                        <div [style.width.%]="cliente.puntuacion"></div>
-                      </div>
+  <div class="row g-4">
+    @for (lista of listas(); track lista.clave) {
+      <div class="col-lg-6">
+        <section
+          [class]="'tarjeta vidrio vidrio-denso h-100 ' + lista.clave"
+          [attr.aria-labelledby]="lista.clave"
+        >
+          <h2 class="h4 mb-1" [id]="lista.clave">{{ lista.titulo }}</h2>
+          <p class="small">{{ lista.detalle }}</p>
+          @if (lista.clientes.length) {
+            <ol>
+              @for (cliente of lista.clientes; track cliente.id; let i = $index) {
+                <li>
+                  <span class="posicion" aria-hidden="true">{{ i + 1 }}</span>
+                  <span class="inicial" aria-hidden="true"
+                    >{{ cliente.nombre[0] }}{{ cliente.apellido[0] }}</span
+                  >
+                  <div class="datos">
+                    <strong>{{ cliente.nombre }} {{ cliente.apellido }}</strong>
+                    <div class="small">{{ datos.nombreEmpresa(cliente) }}</div>
+                    <div class="barra" aria-hidden="true">
+                      <div [style.width.%]="cliente.puntuacion"></div>
                     </div>
-                    <span class="puntos">
-                      {{ cliente.puntuacion }}<span class="visually-hidden"> puntos</span>
-                    </span>
-                  </li>
-                }
-              </ol>
-            } @else {
-              <p class="mb-0">Todavía no hay suficientes clientes con puntuación.</p>
-            }
-          </section>
-        </div>
-      }
-    </div>
-  }
+                  </div>
+                  <span class="puntos">
+                    {{ cliente.puntuacion }}<span class="visually-hidden"> puntos</span>
+                  </span>
+                </li>
+              }
+            </ol>
+          } @else {
+            <p class="mb-0">Todavía no hay suficientes clientes con puntuación.</p>
+          }
+        </section>
+      </div>
+    }
+  </div>
 </main>

@@ -33,8 +33,7 @@ export const CARGAR_EMPRESA = new InjectionToken<() => Promise<Type<unknown>>>('
       <p role="status">Cargando empresas…</p>
     } @else if (estado() === 'error') {
       <div class="alert alert-warning" role="alert">
-        No se pudo cargar el módulo de empresa. Revisa que esté encendido en el puerto 4201 y
-        recarga la página.
+        No se pudo cargar el módulo de empresa. Recarga la página e intenta de nuevo.
       </div>
       <button class="btn btn-outline-primary" type="button" (click)="cancelar.emit()">
         Cerrar
@@ -44,7 +43,8 @@ export const CARGAR_EMPRESA = new InjectionToken<() => Promise<Type<unknown>>>('
 })
 export class EmpresaRemota implements OnInit {
   readonly cliente = input.required<Cliente>();
-  readonly asignada = output<Empresa | null>();
+  readonly empresas = input.required<Empresa[]>();
+  readonly asignada = output<string | null>();
   readonly cancelar = output<void>();
 
   protected readonly estado = signal<'cargando' | 'listo' | 'error'>('cargando');
@@ -62,13 +62,13 @@ export class EmpresaRemota implements OnInit {
       if (this.destruido) return;
       this.destino().createComponent(componente, {
         bindings: [
-          inputBinding('clienteId', () => this.cliente().id),
+          inputBinding('empresas', () => this.empresas()),
           inputBinding(
             'nombreCliente',
             () => `${this.cliente().nombre} ${this.cliente().apellido}`,
           ),
           inputBinding('empresaId', () => this.cliente().empresaId),
-          outputBinding<Empresa | null>('asignada', (empresa) => this.asignada.emit(empresa)),
+          outputBinding<string | null>('asignada', (nombre) => this.asignada.emit(nombre)),
           outputBinding<void>('cancelar', () => this.cancelar.emit()),
         ],
       });

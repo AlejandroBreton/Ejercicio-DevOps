@@ -47,18 +47,6 @@ const modelos = [
   ]),
 ]);
 
-const llamadas = new Set();
-for (const ruta of fuentes.filter((f) => !f.endsWith('.spec.ts'))) {
-  const patron = /\.(get|post|put|patch|delete)(?:<[^>]*>)?\(\s*['"`](\/api[^'"`]*)['"`]/g;
-  for (const [, metodo, url] of leer(ruta).matchAll(patron)) {
-    llamadas.add(`${url.replace(/\$\{[^}]*\}/g, ':id')} ${metodo.toUpperCase()} ${app(ruta)}`);
-  }
-}
-const api = [...llamadas].sort().map((llamada) => {
-  const [url, metodo, origen] = llamada.split(' ');
-  return [codigo(metodo), codigo(url), codigo(origen)];
-});
-
 const contrato = [
   ...leer('projects/mfe-empresa/src/app/asignar-empresa.ts').matchAll(
     /readonly (\w+) = (input|output)(\.required)?<([^>]+)>\(/g,
@@ -106,7 +94,6 @@ writeFileSync(
     '> No edites este archivo: el workflow lo reemplaza en cada push a `main`. Las explicaciones están en la [documentación técnica](documentacion-tecnica.md).',
     '',
     tabla('Últimos cambios', ['Commit', 'Fecha', 'Mensaje'], cambios),
-    tabla('Llamadas a la API', ['Método', 'Ruta', 'Desde'], api),
     tabla('Modelo de datos', ['Interfaz', 'Campo', 'Tipo'], modelos),
     tabla('Contrato del microfrontend', ['Clase', 'Nombre', 'Tipo', 'Obligatorio'], contrato),
     tabla('Pruebas', ['App', 'Qué comprueba'], pruebas),

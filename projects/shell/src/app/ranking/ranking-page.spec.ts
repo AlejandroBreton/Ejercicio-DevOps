@@ -1,5 +1,3 @@
-import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
 import { Cliente } from '../clientes/cliente';
@@ -35,25 +33,13 @@ describe('Ranking', () => {
     expect(puntos(peores)).toEqual([1, 2]);
   });
 
-  it('muestra ambas listas y permite reintentar si falla la carga', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
-    });
+  it('muestra ambas listas con los datos iniciales', async () => {
     const fixture = TestBed.createComponent(RankingPage);
     const html: HTMLElement = fixture.nativeElement;
-    const http = TestBed.inject(HttpTestingController);
-    http.expectOne('/api/empresas');
-    http.expectOne('/api/clientes').error(new ProgressEvent('error'));
-    await fixture.whenStable();
-    html.querySelector<HTMLElement>('[role=alert] button')!.click();
-    http
-      .expectOne('/api/clientes')
-      .flush(Array.from({ length: 12 }, (_, i) => cliente(i + 1, i * 5)));
-    http.expectOne('/api/empresas').flush([]);
     await fixture.whenStable();
     expect(html.querySelectorAll('.mejores li').length).toBe(5);
     expect(html.querySelectorAll('.peores li').length).toBe(5);
-    expect(html.querySelector('.mejores li')!.textContent).toContain('Cliente 12');
-    expect(html.querySelector('.peores li')!.textContent).toContain('Cliente 01');
+    expect(html.querySelector('.mejores li')!.textContent).toContain('Mariana');
+    expect(html.querySelector('.peores li')!.textContent).toContain('Héctor');
   });
 });
